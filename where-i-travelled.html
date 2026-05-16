@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where I Travelled — My Diary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">my diary ✿</a>
+    <div class="nav-overlay" onclick="closeMenu()"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="what-i-ate.html">what i ate</a></li>
+      <li><a href="where-i-travelled.html" class="active">where i travelled</a></li>
+      <li>
+        <span class="toggle-label">theme</span>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+      </li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>✈️ Where I Travelled</h1>
+      <p>postcards from the places that made me feel something</p>
+    </header>
+
+    <section class="card-grid">
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🗼</div>
+        <div class="place-card-body">
+          <h2>Paris, France</h2>
+          <div class="location">📍 europe</div>
+          <p>Walked along the Seine at sunset and it hit different. The city has this energy that makes you want to slow down and just notice things — the light, the buildings, the way everyone sits at cafés like they have nowhere else to be. I get it now.</p>
+          <div class="entry-tags">
+            <span class="tag">europe</span>
+            <span class="tag">city</span>
+            <span class="tag">romantic</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🏖️</div>
+        <div class="place-card-body">
+          <h2>Tulum, Mexico</h2>
+          <div class="location">📍 north america</div>
+          <p>Turquoise water, ancient ruins, and the best tacos of my life. Rented a bike and rode along the beach road. There's something about the mix of jungle and ocean that just resets your brain. Left feeling like a whole new person.</p>
+          <div class="entry-tags">
+            <span class="tag">beach</span>
+            <span class="tag">adventure</span>
+            <span class="tag">culture</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🏔️</div>
+        <div class="place-card-body">
+          <h2>Kyoto, Japan</h2>
+          <div class="location">📍 asia</div>
+          <p>Visited during cherry blossom season and it was absolutely magical. The temples, the gardens, the little side streets with no one around. Had matcha in a 200-year-old tea house. Some places just feel like they exist outside of time.</p>
+          <div class="entry-tags">
+            <span class="tag">asia</span>
+            <span class="tag">nature</span>
+            <span class="tag">peaceful</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

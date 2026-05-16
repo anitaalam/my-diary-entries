@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What I Ate — My Diary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">my diary ✿</a>
+    <div class="nav-overlay" onclick="closeMenu()"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="what-i-ate.html" class="active">what i ate</a></li>
+      <li><a href="where-i-travelled.html">where i travelled</a></li>
+      <li>
+        <span class="toggle-label">theme</span>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+      </li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>🍜 What I Ate</h1>
+      <p>a delicious diary of all the places and plates worth remembering</p>
+    </header>
+
+    <section class="card-grid">
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🍕</div>
+        <div class="place-card-body">
+          <h2>That Corner Pizza Place</h2>
+          <div class="location">📍 downtown</div>
+          <p>Found this tiny pizza spot tucked in an alley. The margherita was absolutely perfect — crispy thin crust, fresh basil, and the cheese pull was unreal. Already planning my next visit.</p>
+          <div class="rating">★★★★★</div>
+          <div class="entry-tags">
+            <span class="tag">pizza</span>
+            <span class="tag">hidden gem</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🧋</div>
+        <div class="place-card-body">
+          <h2>The Boba Spot</h2>
+          <div class="location">📍 midtown</div>
+          <p>Their brown sugar boba is life-changing. Not exaggerating. The tapioca pearls were perfectly chewy and it wasn't overly sweet. Got the oat milk version and it was creamy perfection.</p>
+          <div class="rating">★★★★☆</div>
+          <div class="entry-tags">
+            <span class="tag">boba</span>
+            <span class="tag">drinks</span>
+            <span class="tag">must try</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🥐</div>
+        <div class="place-card-body">
+          <h2>Sunday Morning Bakery</h2>
+          <div class="location">📍 west side</div>
+          <p>The flakiest croissants I've ever had. Went on a Sunday morning (obviously) and the whole place smelled like butter and happiness. Got an almond croissant and a cappuccino. Pure bliss.</p>
+          <div class="rating">★★★★★</div>
+          <div class="entry-tags">
+            <span class="tag">bakery</span>
+            <span class="tag">brunch</span>
+            <span class="tag">pastries</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

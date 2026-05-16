@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Diary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">my diary ✿</a>
+    <div class="nav-overlay" onclick="closeMenu()"></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">home</a></li>
+      <li><a href="what-i-ate.html">what i ate</a></li>
+      <li><a href="where-i-travelled.html">where i travelled</a></li>
+      <li>
+        <span class="toggle-label">theme</span>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+      </li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1><span class="wave">👋</span> Dear Diary</h1>
+      <p>thoughts, moments, and little things worth remembering</p>
+    </header>
+
+    <section class="entries">
+      <article class="entry-card">
+        <div class="entry-date">May 16, 2026</div>
+        <h2>Welcome to my diary!</h2>
+        <p>This is where I'll be keeping all my thoughts, feelings, and everything in between. Think of this as my little corner of the internet — a cozy spot to document the everyday moments that make life special. Excited to start this journey!</p>
+        <div class="entry-tags">
+          <span class="tag">beginnings</span>
+          <span class="tag">excited</span>
+        </div>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-date">May 15, 2026</div>
+        <h2>A rainy afternoon</h2>
+        <p>There's something so peaceful about the sound of rain on the window. Made myself a cup of tea, put on my favorite playlist, and just sat there for a while. Sometimes doing nothing is the best kind of something.</p>
+        <div class="entry-tags">
+          <span class="tag">rainy day</span>
+          <span class="tag">cozy</span>
+          <span class="tag">peaceful</span>
+        </div>
+      </article>
+
+      <article class="entry-card">
+        <div class="entry-date">May 14, 2026</div>
+        <h2>Tried something new today</h2>
+        <p>Went to a pottery class with a friend on a whim. Let's just say my "vase" looked more like a lopsided bowl. But honestly? I haven't laughed that hard in a while. 10/10 would fail at pottery again.</p>
+        <div class="entry-tags">
+          <span class="tag">pottery</span>
+          <span class="tag">friends</span>
+          <span class="tag">laughter</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
