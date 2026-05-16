@@ -42,7 +42,7 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -80,11 +80,30 @@ nav {
   backdrop-filter: blur(10px);
 }
 
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .nav-brand {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-brand img {
+  height: 30px;
+  width: auto;
+}
+
+[data-theme="dark"] .nav-brand img {
+  filter: brightness(0) invert(1);
 }
 
 .nav-links {
@@ -182,6 +201,14 @@ nav {
     display: block;
   }
 
+  .nav-right {
+    margin-right: 0.5rem;
+  }
+
+  .nav-right .toggle-label {
+    display: none;
+  }
+
   .nav-links {
     position: fixed;
     top: 0;
@@ -196,6 +223,7 @@ nav {
     gap: 2rem;
     transition: right 0.3s ease;
     box-shadow: -4px 0 20px var(--shadow);
+    z-index: 200;
   }
 
   .nav-links.open {
@@ -207,7 +235,7 @@ nav {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
-    z-index: 50;
+    z-index: 150;
   }
 
   .nav-overlay.open {
@@ -217,7 +245,7 @@ nav {
 
 /* ========== Layout ========== */
 .container {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
@@ -229,6 +257,7 @@ nav {
 }
 
 .page-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.4rem;
   font-weight: 700;
   color: var(--primary);
@@ -261,8 +290,8 @@ nav {
 
 /* ========== Diary Entry Cards ========== */
 .entries {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
@@ -302,6 +331,7 @@ nav {
 }
 
 .entry-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
@@ -335,7 +365,7 @@ nav {
 /* ========== Food & Travel Cards ========== */
 .card-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
@@ -369,6 +399,7 @@ nav {
 }
 
 .place-card-body h2 {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
@@ -407,6 +438,7 @@ nav {
 }
 
 .empty-state h3 {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
   color: var(--text);
@@ -447,6 +479,13 @@ footer .heart {
 }
 
 /* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .entries,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .page-header h1 {
     font-size: 1.8rem;
@@ -596,6 +635,7 @@ footer .heart {
 }
 
 .editor-modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--primary);

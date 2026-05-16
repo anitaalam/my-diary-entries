@@ -4,26 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav>
-    <a href="index.html" class="nav-brand">my diary ✿</a>
-    <div class="nav-overlay" onclick="closeMenu()"></div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">home</a></li>
-      <li><a href="what-i-ate.html">what i ate</a></li>
-      <li><a href="where-i-travelled.html">where i travelled</a></li>
-      <li>
-        <span class="toggle-label">theme</span>
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
-      </li>
-    </ul>
+    <div class="nav-left">
+      <a href="index.html" class="nav-brand"><img src="logo.svg" alt="Logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">diary entry</a></li>
+        <li><a href="what-i-ate.html">what i ate</a></li>
+        <li><a href="where-i-travelled.html">where i travelled</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <span class="toggle-label">theme</span>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+    </div>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
+    <div class="nav-overlay" onclick="closeMenu()"></div>
   </nav>
 
   <main class="container">
