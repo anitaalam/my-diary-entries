@@ -26,6 +26,7 @@ const Editor = {
     modal.querySelector('.editor-field-location').style.display = (mode === 'food' || mode === 'travel') ? '' : 'none';
     modal.querySelector('.editor-field-rating').style.display = mode === 'food' ? '' : 'none';
     modal.querySelector('.editor-field-date').style.display = mode === 'diary' ? '' : 'none';
+    modal.querySelector('.editor-field-password').style.display = existingEntry ? 'none' : '';
 
     // Set modal title
     const titleText = this._editingId ? 'Edit Entry' : 'New Entry';
@@ -47,6 +48,7 @@ const Editor = {
       modal.querySelector('#editor-location').value = '';
       modal.querySelector('#editor-rating').value = 5;
       modal.querySelector('#editor-tags').value = '';
+      modal.querySelector('#editor-password').value = '';
       this._editorArea.innerHTML = '<p>Start writing here...</p>';
     }
 
@@ -90,6 +92,12 @@ const Editor = {
     }
     if (this._mode === 'food') {
       entry.rating = parseInt(modal.querySelector('#editor-rating').value) || 5;
+    }
+
+    // Hash and attach password for new entries
+    const pw = modal.querySelector('#editor-password').value;
+    if (pw && !this._editingId) {
+      entry.passwordHash = this._hashPassword(pw);
     }
 
     if (this._callback) this._callback(entry);
@@ -193,6 +201,22 @@ const Editor = {
     });
   },
 
+  // ---- Password hashing (simple hash for localStorage use) ----
+  _hashPassword(pw) {
+    let hash = 0;
+    for (let i = 0; i < pw.length; i++) {
+      const ch = pw.charCodeAt(i);
+      hash = ((hash << 5) - hash) + ch;
+      hash |= 0;
+    }
+    return 'h_' + Math.abs(hash).toString(36);
+  },
+
+  verifyPassword(entry, pw) {
+    if (!entry.passwordHash) return true;
+    return entry.passwordHash === this._hashPassword(pw);
+  },
+
   // ---- Build the modal DOM ----
   _createModal() {
     const modal = document.createElement('div');
@@ -235,6 +259,10 @@ const Editor = {
           <div class="editor-field">
             <label for="editor-tags">Tags <span class="label-hint">(comma separated)</span></label>
             <input type="text" id="editor-tags" placeholder="e.g. travel, food, happy">
+          </div>
+          <div class="editor-field editor-field-password">
+            <label for="editor-password">Password <span class="label-hint">(to lock this entry)</span></label>
+            <input type="password" id="editor-password" placeholder="Set a password for this entry">
           </div>
         </div>
 
