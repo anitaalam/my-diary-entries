@@ -32,38 +32,10 @@
       <p>thoughts, moments, and little things worth remembering</p>
     </header>
 
-    <section class="entries">
-      <article class="entry-card">
-        <div class="entry-date">May 16, 2026</div>
-        <h2>Welcome to my diary!</h2>
-        <p>This is where I'll be keeping all my thoughts, feelings, and everything in between. Think of this as my little corner of the internet — a cozy spot to document the everyday moments that make life special. Excited to start this journey!</p>
-        <div class="entry-tags">
-          <span class="tag">beginnings</span>
-          <span class="tag">excited</span>
-        </div>
-      </article>
+    <button class="btn btn-primary btn-new-entry" onclick="openNewEntry()">+ New Entry</button>
 
-      <article class="entry-card">
-        <div class="entry-date">May 15, 2026</div>
-        <h2>A rainy afternoon</h2>
-        <p>There's something so peaceful about the sound of rain on the window. Made myself a cup of tea, put on my favorite playlist, and just sat there for a while. Sometimes doing nothing is the best kind of something.</p>
-        <div class="entry-tags">
-          <span class="tag">rainy day</span>
-          <span class="tag">cozy</span>
-          <span class="tag">peaceful</span>
-        </div>
-      </article>
-
-      <article class="entry-card">
-        <div class="entry-date">May 14, 2026</div>
-        <h2>Tried something new today</h2>
-        <p>Went to a pottery class with a friend on a whim. Let's just say my "vase" looked more like a lopsided bowl. But honestly? I haven't laughed that hard in a while. 10/10 would fail at pottery again.</p>
-        <div class="entry-tags">
-          <span class="tag">pottery</span>
-          <span class="tag">friends</span>
-          <span class="tag">laughter</span>
-        </div>
-      </article>
+    <section class="entries" id="entries-container">
+      <!-- Entries rendered by JS -->
     </section>
   </main>
 
@@ -71,6 +43,70 @@
     <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
   </footer>
 
+  <script src="storage.js"></script>
+  <script src="editor.js"></script>
   <script src="script.js"></script>
+  <script>
+    const STORE_KEY = 'diary-entries';
+
+    function renderEntries() {
+      const container = document.getElementById('entries-container');
+      const entries = Storage.getAll(STORE_KEY);
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📝</div>
+            <h3>No entries yet</h3>
+            <p>Click "New Entry" to start writing!</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(entry => `
+        <article class="entry-card" data-id="${entry.id}">
+          <div class="entry-card-actions">
+            <button class="btn-icon" onclick="editEntry('${entry.id}')" title="Edit">✏️</button>
+            <button class="btn-icon btn-icon-danger" onclick="deleteEntry('${entry.id}')" title="Delete">🗑️</button>
+          </div>
+          <div class="entry-date">${entry.date || ''}</div>
+          <h2>${entry.title}</h2>
+          <div class="entry-body">${entry.body}</div>
+          ${entry.tags && entry.tags.length ? `
+            <div class="entry-tags">
+              ${entry.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function openNewEntry() {
+      Editor.open('diary', null, (entry) => {
+        Storage.save(STORE_KEY, entry);
+        renderEntries();
+      });
+    }
+
+    function editEntry(id) {
+      const entry = Storage.getById(STORE_KEY, id);
+      if (!entry) return;
+      Editor.open('diary', entry, (updated) => {
+        Storage.save(STORE_KEY, updated);
+        renderEntries();
+      });
+    }
+
+    function deleteEntry(id) {
+      if (!confirm('Delete this entry?')) return;
+      Storage.delete(STORE_KEY, id);
+      renderEntries();
+    }
+
+    // Seed defaults & render
+    Storage.seedIfEmpty(STORE_KEY, DIARY_DEFAULTS);
+    Storage.loadAllFonts();
+    Editor.init();
+    renderEntries();
+  </script>
 </body>
 </html>

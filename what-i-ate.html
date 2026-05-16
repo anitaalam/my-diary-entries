@@ -32,50 +32,10 @@
       <p>a delicious diary of all the places and plates worth remembering</p>
     </header>
 
-    <section class="card-grid">
-      <article class="place-card">
-        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🍕</div>
-        <div class="place-card-body">
-          <h2>That Corner Pizza Place</h2>
-          <div class="location">📍 downtown</div>
-          <p>Found this tiny pizza spot tucked in an alley. The margherita was absolutely perfect — crispy thin crust, fresh basil, and the cheese pull was unreal. Already planning my next visit.</p>
-          <div class="rating">★★★★★</div>
-          <div class="entry-tags">
-            <span class="tag">pizza</span>
-            <span class="tag">hidden gem</span>
-          </div>
-        </div>
-      </article>
+    <button class="btn btn-primary btn-new-entry" onclick="openNewEntry()">+ New Entry</button>
 
-      <article class="place-card">
-        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🧋</div>
-        <div class="place-card-body">
-          <h2>The Boba Spot</h2>
-          <div class="location">📍 midtown</div>
-          <p>Their brown sugar boba is life-changing. Not exaggerating. The tapioca pearls were perfectly chewy and it wasn't overly sweet. Got the oat milk version and it was creamy perfection.</p>
-          <div class="rating">★★★★☆</div>
-          <div class="entry-tags">
-            <span class="tag">boba</span>
-            <span class="tag">drinks</span>
-            <span class="tag">must try</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card">
-        <div class="place-card-img" style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 200px; background-color: var(--border);">🥐</div>
-        <div class="place-card-body">
-          <h2>Sunday Morning Bakery</h2>
-          <div class="location">📍 west side</div>
-          <p>The flakiest croissants I've ever had. Went on a Sunday morning (obviously) and the whole place smelled like butter and happiness. Got an almond croissant and a cappuccino. Pure bliss.</p>
-          <div class="rating">★★★★★</div>
-          <div class="entry-tags">
-            <span class="tag">bakery</span>
-            <span class="tag">brunch</span>
-            <span class="tag">pastries</span>
-          </div>
-        </div>
-      </article>
+    <section class="card-grid" id="entries-container">
+      <!-- Entries rendered by JS -->
     </section>
   </main>
 
@@ -83,6 +43,78 @@
     <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
   </footer>
 
+  <script src="storage.js"></script>
+  <script src="editor.js"></script>
   <script src="script.js"></script>
+  <script>
+    const STORE_KEY = 'food-entries';
+
+    function ratingStars(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    function renderEntries() {
+      const container = document.getElementById('entries-container');
+      const entries = Storage.getAll(STORE_KEY);
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🍽️</div>
+            <h3>No food entries yet</h3>
+            <p>Click "New Entry" to log a meal!</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(entry => `
+        <article class="place-card" data-id="${entry.id}">
+          <div class="entry-card-actions">
+            <button class="btn-icon" onclick="editEntry('${entry.id}')" title="Edit">✏️</button>
+            <button class="btn-icon btn-icon-danger" onclick="deleteEntry('${entry.id}')" title="Delete">🗑️</button>
+          </div>
+          <div class="place-card-img" style="font-size:3rem;display:flex;align-items:center;justify-content:center;height:200px;background-color:var(--border);">${entry.emoji || '🍽️'}</div>
+          <div class="place-card-body">
+            <h2>${entry.title}</h2>
+            ${entry.location ? `<div class="location">📍 ${entry.location}</div>` : ''}
+            <div class="entry-body">${entry.body}</div>
+            ${entry.rating ? `<div class="rating">${ratingStars(entry.rating)}</div>` : ''}
+            ${entry.tags && entry.tags.length ? `
+              <div class="entry-tags">
+                ${entry.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+              </div>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openNewEntry() {
+      Editor.open('food', null, (entry) => {
+        Storage.save(STORE_KEY, entry);
+        renderEntries();
+      });
+    }
+
+    function editEntry(id) {
+      const entry = Storage.getById(STORE_KEY, id);
+      if (!entry) return;
+      Editor.open('food', entry, (updated) => {
+        Storage.save(STORE_KEY, updated);
+        renderEntries();
+      });
+    }
+
+    function deleteEntry(id) {
+      if (!confirm('Delete this entry?')) return;
+      Storage.delete(STORE_KEY, id);
+      renderEntries();
+    }
+
+    // Seed defaults & render
+    Storage.seedIfEmpty(STORE_KEY, FOOD_DEFAULTS);
+    Storage.loadAllFonts();
+    Editor.init();
+    renderEntries();
+  </script>
 </body>
 </html>
