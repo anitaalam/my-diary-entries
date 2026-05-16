@@ -73,8 +73,8 @@ nav {
   background-color: var(--nav-bg);
   border-bottom: 1px solid var(--border);
   padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   transition: background-color 0.3s ease, border-color 0.3s ease;
   backdrop-filter: blur(10px);
@@ -83,18 +83,19 @@ nav {
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 2rem;
 }
 
 .nav-right {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  justify-content: flex-end;
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .nav-brand img {
