@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>habit tracker — My Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <ul class="nav-links">
+        <li><a href="index.html">diary entry</a></li>
+        <li><a href="what-i-ate.html">what i ate</a></li>
+        <li><a href="where-i-travelled.html">where i travelled</a></li>
+        <li><a href="habits.html" class="active">habit tracker</a></li>
+      </ul>
+    </div>
+    <a href="index.html" class="nav-brand"><img src="logo.svg" alt="Logo"></a>
+    <div class="nav-right">
+      <span class="toggle-label">theme</span>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-overlay" onclick="closeMenu()"></div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>✅ habit tracker</h1>
+      <p>tiny daily wins, one check at a time</p>
+    </header>
+
+    <div class="habit-tracker-wrapper">
+      <div class="habit-month-nav">
+        <button class="btn btn-secondary btn-sm" onclick="changeMonth(-1)">← prev</button>
+        <h2 id="habit-month-label"></h2>
+        <button class="btn btn-secondary btn-sm" onclick="changeMonth(1)">next →</button>
+      </div>
+      <div class="habit-table-scroll">
+        <table class="habit-table" id="habit-table">
+          <!-- Built by JS -->
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const HABITS = [
+      { key: 'brain-pills', label: '🧠 brain pills' },
+      { key: 'exercise',    label: '🏋️ exercise' },
+      { key: 'foodie',      label: '🍱 foodie' },
+      { key: 'freelance',   label: '💻 freelance' },
+    ];
+
+    const STORE_KEY = 'habits_data';
+    let currentYear = 2025;
+    let currentMonth = 4; // 0-indexed, 4 = May
+
+    function init() {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      render();
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      if (currentMonth < 0)  { currentMonth = 11; currentYear--; }
+      render();
+    }
+
+    function getStorageKey() {
+      return `${STORE_KEY}_${currentYear}_${currentMonth}`;
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(getStorageKey());
+      return raw ? JSON.parse(raw) : {};
+    }
+
+    function saveData(data) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(data));
+    }
+
+    function toggleHabit(habitKey, day) {
+      const data = loadData();
+      const cellKey = `${habitKey}_${day}`;
+      data[cellKey] = !data[cellKey];
+      saveData(data);
+      render();
+    }
+
+    function render() {
+      const monthNames = ['january', 'february', 'march', 'april', 'may', 'june',
+                          'july', 'august', 'september', 'october', 'november', 'december'];
+      document.getElementById('habit-month-label').textContent =
+        `${monthNames[currentMonth]} ${currentYear}`;
+
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const data = loadData();
+      const today = new Date();
+      const isCurrentMonth = today.getFullYear() === currentYear && today.getMonth() === currentMonth;
+      const todayDate = today.getDate();
+
+      let html = '<thead><tr><th class="habit-label-col"></th>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayOfWeek = new Date(currentYear, currentMonth, d).getDay();
+        const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+        const isToday = isCurrentMonth && d === todayDate;
+        let cls = 'habit-day-header';
+        if (isWeekend) cls += ' weekend';
+        if (isToday) cls += ' today';
+        html += `<th class="${cls}">${d}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+
+      HABITS.forEach(habit => {
+        html += `<tr><td class="habit-label">${habit.label}</td>`;
+        let streak = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cellKey = `${habit.key}_${d}`;
+          const checked = !!data[cellKey];
+          if (checked) streak++; else streak = 0;
+          const isToday = isCurrentMonth && d === todayDate;
+          const dayOfWeek = new Date(currentYear, currentMonth, d).getDay();
+          const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+          let cls = 'habit-cell';
+          if (checked) cls += ' checked';
+          if (isToday) cls += ' today';
+          if (isWeekend) cls += ' weekend';
+          html += `<td class="${cls}" onclick="toggleHabit('${habit.key}', ${d})">${checked ? '✓' : ''}</td>`;
+        }
+        // Completion count
+        const total = Object.keys(data).filter(k => k.startsWith(habit.key + '_') && data[k]).length;
+        html += `<td class="habit-total">${total}/${daysInMonth}</td>`;
+        html += '</tr>';
+      });
+
+      html += '</tbody>';
+      document.getElementById('habit-table').innerHTML = html;
+    }
+
+    // Init
+    init();
+    Storage.loadAllFonts();
+  </script>
+</body>
+</html>

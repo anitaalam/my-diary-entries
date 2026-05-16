@@ -575,16 +575,117 @@ footer .heart {
   display: flex;
   gap: 0.25rem;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.2s ease;
-}
-
-.entry-card:hover .entry-card-actions,
-.place-card:hover .entry-card-actions {
-  opacity: 1;
 }
 
 .place-card {
   position: relative;
+}
+
+/* ========== Lock Button ========== */
+.lock-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.5rem;
+  line-height: 1;
+  z-index: 2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.lock-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ========== Unlock Prompt Modal ========== */
+.unlock-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.unlock-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.unlock-modal {
+  background: var(--card-bg, #fff);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transform: scale(0.9);
+  transition: transform 0.25s ease;
+}
+
+.unlock-overlay.open .unlock-modal {
+  transform: scale(1);
+}
+
+.unlock-modal h3 {
+  margin: 0 0 0.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+}
+
+.unlock-modal p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.unlock-modal input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.unlock-modal input:focus {
+  outline: none;
+  border-color: var(--accent, #6c63ff);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+.unlock-error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: none;
+}
+
+.unlock-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.unlock-buttons .btn {
+  flex: 1;
+  padding: 0.6rem 1rem;
 }
 
 .entry-body img {
@@ -870,5 +971,179 @@ footer .heart {
 
   .toolbar-group-select select {
     max-width: 80px;
+  }
+}
+
+/* ========== Habit Tracker ========== */
+.habit-tracker-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.habit-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.habit-month-nav h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  min-width: 180px;
+  text-align: center;
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.habit-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+
+.habit-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.85rem;
+  min-width: 700px;
+}
+
+.habit-table th,
+.habit-table td {
+  text-align: center;
+  padding: 0;
+}
+
+.habit-label-col {
+  width: 130px;
+}
+
+.habit-label {
+  text-align: left !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem !important;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.habit-day-header {
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-bottom: 0.4rem !important;
+  width: 28px;
+  min-width: 28px;
+}
+
+.habit-day-header.weekend {
+  color: var(--primary);
+}
+
+.habit-day-header.today {
+  color: var(--primary);
+  font-weight: 700;
+  position: relative;
+}
+
+.habit-day-header.today::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin: 2px auto 0;
+}
+
+.habit-cell {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.75rem;
+  color: transparent;
+  user-select: none;
+}
+
+.habit-cell:hover {
+  border-color: var(--primary-light);
+  background: rgba(75, 135, 123, 0.08);
+  transform: scale(1.1);
+}
+
+.habit-cell.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.habit-cell.checked:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.habit-cell.today {
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.habit-cell.weekend {
+  background: rgba(75, 135, 123, 0.04);
+}
+
+.habit-cell.weekend.checked {
+  background: var(--primary);
+}
+
+.habit-total {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-left: 0.5rem !important;
+  white-space: nowrap;
+  min-width: 40px;
+}
+
+/* Habit tracker mobile */
+@media (max-width: 600px) {
+  .habit-tracker-wrapper {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .habit-month-nav h2 {
+    font-size: 1.1rem;
+    min-width: 140px;
+  }
+
+  .habit-label {
+    font-size: 0.78rem;
+  }
+
+  .habit-cell {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 5px;
+  }
+
+  .habit-table {
+    border-spacing: 2px;
   }
 }

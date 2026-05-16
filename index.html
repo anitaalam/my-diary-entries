@@ -16,6 +16,7 @@
         <li><a href="index.html" class="active">diary entry</a></li>
         <li><a href="what-i-ate.html">what i ate</a></li>
         <li><a href="where-i-travelled.html">where i travelled</a></li>
+        <li><a href="habits.html">habit tracker</a></li>
       </ul>
     </div>
     <a href="index.html" class="nav-brand"><img src="logo.svg" alt="Logo"></a>
@@ -44,6 +45,20 @@
     </section>
   </main>
 
+  <!-- Unlock Prompt -->
+  <div class="unlock-overlay" id="unlock-overlay">
+    <div class="unlock-modal">
+      <h3>🔒 Enter Password</h3>
+      <p>This entry is password-protected.</p>
+      <input type="password" id="unlock-password" placeholder="Enter password..." onkeydown="if(event.key==='Enter') submitUnlock()">
+      <div class="unlock-error" id="unlock-error">Wrong password, try again.</div>
+      <div class="unlock-buttons">
+        <button class="btn btn-secondary" onclick="closeUnlock()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitUnlock()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <p>made with <span class="heart">♥</span> — my little diary on the internet</p>
   </footer>
@@ -70,6 +85,7 @@
 
       container.innerHTML = entries.map(entry => `
         <article class="entry-card" data-id="${entry.id}">
+          <button class="lock-btn" onclick="unlockEntry('${entry.id}', STORE_KEY)" title="Unlock to edit/delete">${entry.passwordHash ? '🔒' : '🔓'}</button>
           <div class="entry-card-actions">
             <button class="btn-icon" onclick="editEntry('${entry.id}')" title="Edit">✏️</button>
             <button class="btn-icon btn-icon-danger" onclick="deleteEntry('${entry.id}')" title="Delete">🗑️</button>
